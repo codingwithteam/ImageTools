@@ -11,6 +11,10 @@ import {
   Crop,
   Repeat,
   ArrowRight,
+  Info,
+  Mail,
+  FileText,
+  ShieldCheck,
 } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -41,6 +45,33 @@ const tools = [
     icon: <Repeat className="w-8 h-8 text-primary" />,
   },
 ];
+
+const infoPages = [
+    {
+        title: 'About Us',
+        description: 'Learn more about our mission and the team behind ImageMagic.',
+        href: '/about',
+        icon: <Info className="w-8 h-8 text-primary" />
+    },
+    {
+        title: 'Contact Us',
+        description: 'Get in touch with us for support, feedback, or inquiries.',
+        href: '/contact',
+        icon: <Mail className="w-8 h-8 text-primary" />
+    },
+    {
+        title: 'Terms of Service',
+        description: 'Read our terms and conditions for using our service.',
+        href: '/terms',
+        icon: <FileText className="w-8 h-8 text-primary" />
+    },
+    {
+        title: 'Privacy Policy',
+        description: 'Understand how we handle your data and respect your privacy.',
+        href: '/privacy',
+        icon: <ShieldCheck className="w-8 h-8 text-primary" />
+    }
+]
 
 export default function Home() {
   return (
@@ -89,6 +120,38 @@ export default function Home() {
                   <CardContent>
                     <CardDescription className="text-center">
                       {tool.description}
+                    </CardDescription>
+                  </CardContent>
+                </Card>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="more-info" className="w-full py-20 md:py-24 lg:py-32 bg-card">
+        <div className="container px-4 md:px-6">
+          <div className="mb-12 text-center">
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl font-headline">
+              Learn More
+            </h2>
+            <p className="max-w-2xl mx-auto mt-4 text-muted-foreground md:text-lg">
+              Information about ImageMagic, our policies, and how to contact us.
+            </p>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {infoPages.map((page) => (
+              <Link href={page.href} key={page.title} className="group">
+                <Card className="h-full transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-2">
+                  <CardHeader className="flex flex-col items-center text-center">
+                    <div className="mb-4 p-4 bg-primary/10 rounded-full">
+                      {page.icon}
+                    </div>
+                    <CardTitle className="font-headline">{page.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <CardDescription className="text-center">
+                      {page.description}
                     </CardDescription>
                   </CardContent>
                 </Card>
