@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { ClientDate } from '@/components/client-date';
 
 export const metadata: Metadata = {
   title: 'Terms and Conditions',
@@ -13,7 +14,7 @@ export default function TermsPage() {
           <CardTitle className="text-3xl font-headline">Terms and Conditions</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4 text-foreground/80">
-            <p>Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+            <p>Last updated: <ClientDate /></p>
 
             <h2 className="text-2xl font-semibold pt-4">1. Agreement to Terms</h2>
             <p>By using our service, you agree to be bound by these Terms. If you disagree with any part of the terms, then you may not access the service.</p>

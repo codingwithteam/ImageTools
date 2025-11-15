@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { ClientDate } from '@/components/client-date';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -13,7 +14,7 @@ export default function PrivacyPage() {
           <CardTitle className="text-3xl font-headline">Privacy Policy</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4 text-foreground/80">
-            <p>Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+            <p>Last updated: <ClientDate /></p>
             
             <h2 className="text-2xl font-semibold pt-4">1. Introduction</h2>
             <p>Welcome to ImageMagic. We respect your privacy and are committed to protecting your personal data. This privacy policy will inform you as to how we look after your personal data when you use our service and tell you about your privacy rights and how the law protects you.</p>
