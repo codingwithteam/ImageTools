@@ -13,9 +13,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 type Format = 'jpeg' | 'png' | 'webp';
 
 const conversionMap: Record<string, Format[]> = {
-  'image/jpeg': ['png'],
-  'image/png': ['jpeg'],
-  'image/webp': ['jpeg'],
+  'image/jpeg': ['png', 'webp'],
+  'image/png': ['jpeg', 'webp'],
+  'image/webp': ['jpeg', 'png'],
 };
 
 const mimeToFormat: Record<string, string> = {
@@ -80,8 +80,8 @@ export default function ImageConverterClientPage() {
       canvas.height = img.height;
       const ctx = canvas.getContext('2d');
       if (ctx) {
-        if(toFormat === 'jpeg') {
-            ctx.fillStyle = '#FFFFFF'; // Set a white background for JPG
+        if(fromFormat === 'PNG' && toFormat === 'jpeg') {
+            ctx.fillStyle = '#FFFFFF'; // Set a white background for JPG from PNG
             ctx.fillRect(0, 0, canvas.width, canvas.height);
         }
         ctx.drawImage(img, 0, 0);
@@ -99,7 +99,7 @@ export default function ImageConverterClientPage() {
     <Card className="max-w-4xl mx-auto">
       <CardHeader>
         <CardTitle>Upload Image to Convert</CardTitle>
-        <CardDescription>Supported conversions: JPG to PNG, PNG to JPG, WEBP to JPG.</CardDescription>
+        <CardDescription>Easily convert images between JPG, PNG, and WEBP formats.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
         <ImageDropzone onFileChange={handleFileChange} />
